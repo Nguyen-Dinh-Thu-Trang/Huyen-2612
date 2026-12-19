@@ -324,36 +324,33 @@
 
 </div>
 
-<!-- Trình phát nhạc MP3 -->
-<audio
-    id="birthdayMusic"
-    controls
-    preload="auto"
->
+<!-- Trình phát nhạc -->
+<audio id="birthdayMusic" preload="auto">
     <source src="./lala.mp3" type="audio/mpeg">
-    Trình duyệt không hỗ trợ phát nhạc.
 </audio>
    
 <script>
-    // Nút thứ nhất: Hiện ảnh 1 và phát nhạc
-    function showImage() {
-        const image = document.getElementById("birthdayImage");
-        const music = document.getElementById("birthdayMusic");
+// Nút thứ nhất: Hiện ảnh 1 và phát nhạc
+async function showImage() {
+    const image = document.getElementById("birthdayImage");
+    const music = document.getElementById("birthdayMusic");
 
-        image.style.display = "block";
+    image.style.display = "block";
 
-        // Phát nhạc
-        music.play().catch(function(error) {
-            console.log("Không thể phát nhạc:", error);
-            alert("Không thể phát nhạc. Bạn hãy kiểm tra file MP3 nhé!");
-        });
-
-        image.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
+    try {
+        music.volume = 1;
+        await music.play();
+        console.log("Nhạc đang phát thành công!");
+    } catch (error) {
+        console.error("Lỗi phát nhạc:", error);
+        alert("Không thể phát nhạc. Vui lòng thử lại nhé!");
     }
 
+    image.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
     // Nút thứ hai: Hiện ảnh 2 và dừng nhạc
     function showImage2() {
         const image2 = document.getElementById("birthdayImage2");
